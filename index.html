@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Name That Pinoy Horror! (Virtual Team Game)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d0d0d;
+      color: #f3f4f6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide-container {
+      max-width: 900px;
+      width: 95%;
+      background-color: #1a1a1a;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      min-height: 60vh;
+      border: 2px solid #a00000;
+    }
+    .text-pinoy-red {
+      color: #b91c1c;
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .answer-slide {
+      background-color: #2b0000;
+      border: 2px solid #b91c1c;
+      color: #fca5a5;
+      box-shadow: 0 0 25px rgba(185, 28, 28, 0.7);
+    }
+  </style>
+</head>
+<body class="p-4">
+
+<div id="slideContainer" class="slide-container rounded-lg p-8 md:p-12 transition-all duration-500">
+</div>
+
+<script>
+  const slides = [
+    {
+      type: 'title',
+      title: "NAME THAT PINOY HORROR!",
+      subtitle: "A Virtual Team Game Activity (50 Slides of Terror)",
+      description: "Guess the classic or modern Filipino horror film based on the clue. One point per correct answer! Hand-written notes are allowed. *Bawal mag-Google!*",
+    },
+    { question: "A woman acquires an antique Chinese Bagua mirror that brings prosperity, but causes violent death to anyone whose Chinese zodiac sign is reflected in it.", answer: "FENG SHUI (2004 / 2014)" },
+    { question: "A curse is triggered when a woman marries in the same year that her brother dies, leading to the mysterious and violent deaths of people close to the wedding.", answer: "SUKOB (2006)" },
+    { question: "A kind older sister is haunted by the vengeful ghost of her younger sister who committed suicide and possesses a doll.", answer: "PATAYIN SA SINDAK SI BARBARA (1995 or 1974)" },
+    { question: "A seemingly adorable, abandoned infant is adopted, only to transform into a monstrous creature that feeds on human blood.", answer: "TIYANAK (1988)" },
+    { question: "A psychological thriller about a long, abandoned highway and a serial killer's dark secrets told in three timelines.", answer: "THE ROAD (2011)" },
+    { question: "A guidance counselor investigates a student’s death in a haunted Catholic school.", answer: "EERIE (2018)" },
+    { question: "Aspiring priests in isolation encounter a mysterious, miraculous child.", answer: "SEKLUSYON (2016)" },
+    { question: "A man returns home for his twin sister’s funeral and finds his family haunted by her angry spirit.", answer: "KUWARESMA (2019)" },
+    { question: "A woman brings her father to a healer, causing mysterious deaths afterward.", answer: "THE HEALING (2012)" },
+    { question: "A family is terrorized by a malevolent spirit residing inside their refrigerator.", answer: "PRIDYIDER (SRR I / 2012)" },
+    { question: "A water nymph attacks students after they steal her eggs.", answer: "UNDIN (SRR III)" },
+    { question: "Students are haunted by the vengeful ghost of their teacher trapped in a class photo.", answer: "CLASS PICTURE (SRR X)" },
+    { question: "A man falls for a woman who turns out to be a Manananggal.", answer: "MANANANGGAL (SRR I)" },
+    { question: "Teens who enter a sacred forest are attacked by nature spirits.", answer: "ENGKANTO (SRR IX)" },
+    { question: "Three fraternity neophytes spend a night in a morgue hunted by a reanimated arm.", answer: "BRASO (CINCO)" },
+    { question: "A woman discovers her family are shape-shifting, flesh-eating Aswangs.", answer: "ASWANG (2011)" },
+    { question: "Teens who break funeral superstitions are hunted by a malevolent spirit.", answer: "PAGPAG: SIYAM NA BUHAY (2013)" },
+    { question: "Parents given dolls resembling their deceased children find them coming to life.", answer: "MARIA LEONORA TERESA (2014)" },
+    { question: "A woman buys an antique jar that houses a vengeful witch.", answer: "HALIMAW SA BANGA (1986)" },
+    { question: "A woman joins a ghost marriage for money, unleashing supernatural horror.", answer: "THE GHOST BRIDE (2017)" },
+    { question: "Commuters stranded in an abandoned LRT station are hunted by a monster.", answer: "LRT (SRR VIII)" },
+    { question: "A hospital is thrown into chaos by a zombie-like virus outbreak.", answer: "EMERGENCY (SRR X)" },
+    { question: "Friends are haunted by a bridal gown possessed by a vengeful spirit.", answer: "UKAY-UKAY (SRR XI)" },
+    { question: "A widow who marries her late husband’s brother is haunted by his ghost.", answer: "DALAW (2010)" },
+    { question: "Teen spirit questors must battle a powerful demon they released.", answer: "SPIRIT WARRIORS (2000)" },
+    { question: "A student sees doppelgängers of people who are about to die.", answer: "GUNI-GUNI (2012)" },
+    { question: "Students on a field trip stay in a haunted mansion with a ghostly woman.", answer: "HAUNTED MANSION (2015)" },
+    { question: "A film about a woman’s demonic possession in 1950s Manila.", answer: "CLARITA (2019)" },
+    { question: "A mother works at a haunted call center that was once a hospital.", answer: "SUNOD (2019)" },
+    { question: "A photographer meets a paralyzed woman possessed by his sister’s spirit.", answer: "ITIM (1976)" },
+    { question: "Sisters trapped in a mall are hunted by a monstrous snake.", answer: "AHAS (SRR XV)" },
+    { question: "A tutor discovers the deadly secret of a funeral home family.", answer: "PUNERARYA (SRR XII)" },
+    { question: "A family stranded in a forest is attacked by Aswang-like creatures.", answer: "THE STRANGERS (2012)" },
+    { question: "A woman returns to her family’s resort haunted by childhood ghosts.", answer: "VILLA ESTRELLA (2009)" },
+    { question: "A crippled actress descends into paranoia under her nurse’s care.", answer: "BLISS (2017)" },
+    { question: "Teens hear ghost stories in an inn that come to life.", answer: "MAGANDANG HATINGGABI (1998)" },
+    { question: "A woman haunted by a ghost after stealing a dead child’s shoes.", answer: "PAA (CINCO)" },
+    { question: "A family hides their daughter’s transformation into an Aswang.", answer: "YANGGAW (2008)" },
+    { question: "An architect in Japan is haunted by cursed mirrors and ghosts.", answer: "THE MISSING (2020)" },
+    { question: "A couple’s perfect baby turns out to be a carnivorous monster.", answer: "UNICO HIJO (SRR XIV)" },
+    { question: "Passengers on a flight experience demonic possession mid-air.", answer: "FLIGHT 666 (SRR XV)" },
+    { question: "A boy haunted by his nanny’s ghost and a sinister doll.", answer: "MAMANYIIKA (SRR XII)" },
+    { question: "A doctor’s romance with an injured woman turns into horror.", answer: "SILONG (2015)" },
+    { question: "A bullied girl is targeted by a vengeful spirit after a debut party.", answer: "THE DEBUTANTES (2017)" },
+    { question: "Islanders haunted by shipwreck victims seeking shelter.", answer: "AURORA (2018)" },
+    { question: "A cursed priest’s descendants face horror across generations.", answer: "MALLARI (2023)" },
+    { question: "A morgue attendant’s corpses come back to life.", answer: "NIGHTSHIFT (2019)" },
+    { question: "Cousins summon an angry spirit with a Ouija board.", answer: "OUIJA (2007)" },
+    { question: "Friends suffer hallucinations from a man practicing dark magic.", answer: "KULAM (SRR II)" },
+    {
+      type: 'final',
+      title: "TAPOS NA! (THE END)",
+      subtitle: "Count your points and reveal the Pinoy Horror King/Queen!",
+      description: "Thank you for playing! Don’t forget to check under your bed!",
+    },
+  ];
+
+  let currentSlideIndex = 0;
+  const slideContainer = document.getElementById('slideContainer');
+
+  function renderSlide(index) {
+    const slide = allGameSlides[index];
+    slideContainer.innerHTML = '';
+    let content;
+
+    if (slide.type === 'title') {
+      content = `
+        <div class="fade-in text-center p-8">
+          <h1 class="text-6xl font-extrabold mb-4 text-pinoy-red tracking-wider">${slide.title}</h1>
+          <h2 class="text-3xl font-light mb-6 text-gray-300">${slide.subtitle}</h2>
+          <p class="text-lg text-gray-400 mt-10 max-w-2xl mx-auto">${slide.description}</p>
+        </div>`;
+    } else if (slide.type === 'final') {
+      content = `
+        <div class="fade-in text-center p-8">
+          <h1 class="text-6xl font-extrabold mb-4 text-pinoy-red tracking-wider">${slide.title}</h1>
+          <h2 class="text-3xl font-light mb-6 text-gray-300">${slide.subtitle}</h2>
+          <p class="text-xl font-medium text-red-400 mt-8">${slide.description}</p>
+          <div class="mt-8 text-4xl text-pinoy-red">💀🔪</div>
+        </div>`;
+    } else if (slide.isAnswer) {
+      const qNum = Math.ceil(index / 2);
+      content = `
+        <div class="fade-in p-8 text-center answer-slide rounded-lg">
+          <p class="text-gray-300 text-sm mb-2">Question #${qNum} Answer</p>
+          <h1 class="text-4xl font-bold mb-4 uppercase tracking-wider">${slide.answer}</h1>
+          <p class="text-lg text-gray-200 mt-4">${slide.question}</p>
+          <p class="text-xs text-gray-400 mt-6">Press 'Next' for the next question.</p>
+        </div>`;
+    } else {
+      const qNum = Math.ceil(index / 2);
+      content = `
+        <div class="fade-in p-8">
+          <p class="text-pinoy-red text-2xl font-bold mb-4">QUESTION ${qNum} OF 50</p>
+          <h1 class="text-5xl font-extrabold mb-6 text-gray-50">Name That Pinoy Horror!</h1>
+          <div class="bg-gray-800 p-6 rounded-md shadow-inner">
+            <p class="text-2xl text-gray-200 font-light leading-relaxed">${slide.question}</p>
+          </div>
+          <p class="text-xs text-gray-500 mt-6">Press 'Reveal' when teams are ready!</p>
+        </div>`;
+    }
+
+    slideContainer.innerHTML += content;
+
+    if (slide.type !== 'final') {
+      slideContainer.innerHTML += `
+        <div class="flex justify-between items-center p-8 pt-0">
+          <button onclick="prevSlide()" ${index === 0 ? 'disabled' : ''} class="px-6 py-3 bg-gray-700 hover:bg-gray-600 text-gray-200 font-semibold rounded-lg transition duration-200 disabled:opacity-30 disabled:cursor-not-allowed">
+            < Back
+          </button>
+          <span class="text-gray-500">${Math.ceil(index / 2)} / 50</span>
+          <button onclick="nextSlide()" class="px-6 py-3 bg-pinoy-red hover:bg-red-700 text-white font-semibold rounded-lg transition duration-200">
+            ${slide.isAnswer ? 'Next Question >' : (slide.type === 'title' ? 'Start Game >' : 'Reveal Answer')}
+          </button>
+        </div>`;
+    } else {
+      slideContainer.innerHTML += `
+        <div class="flex justify-center p-8 pt-0">
+          <button onclick="currentSlideIndex = 0; renderSlide(0);" class="px-6 py-3 bg-gray-700 hover:bg-gray-600 text-gray-200 font-semibold rounded-lg transition duration-200">
+            Restart Game
+          </button>
+        </div>`;
+    }
+  }
+
+  function generateGameSlides() {
+    const gameSlides = [];
+    gameSlides.push(slides[0]);
+    for (let i = 1; i < slides.length - 1; i++) {
+      const original = slides[i];
+      gameSlides.push({ ...original, type: 'question', isAnswer: false });
+      gameSlides.push({ ...original, type: 'answer', isAnswer: true });
+    }
+    gameSlides.push(slides[slides.length - 1]);
+    return gameSlides;
+  }
+
+  const allGameSlides = generateGameSlides();
+
+  function nextSlide() {
+    if (currentSlideIndex < allGameSlides.length - 1) {
+      currentSlideIndex++;
+      renderSlide(currentSlideIndex);
+    }
+  }
+
+  function prevSlide() {
+    if (currentSlideIndex > 0) {
+      currentSlideIndex--;
+      renderSlide(currentSlideIndex);
+    }
+  }
+
+  renderSlide(currentSlideIndex);
+</script>
+
+</body>
+</html>
